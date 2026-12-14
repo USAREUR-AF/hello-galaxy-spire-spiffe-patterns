@@ -31,13 +31,20 @@ exchange. Nothing trusts the other side by default.
 
 ## Run it
 
-Needs only **docker** + **openssl**.
+From the repository root, use Bash, Docker with Compose and OpenSSL.
 
+```bash
+bin/hello-spire all
+bin/hello-spire open
 ```
-bin/hello-spire all     # up → federate → prove → render out/report.html  (default)
-bin/hello-spire open    # open the report
-bin/hello-spire down    # tear down (containers, volumes, evidence)
-```
+
+Open `out/report.html` directly if the browser does not start. Check
+`out/results.env` for `KNOCKOUT=OK`, `PROOF=OK` and `MTLS=OK`. These are
+the local checks for rejection before federation, acceptance after
+federation and the mutual TLS handshake.
+
+When you finish reviewing the results, run `bin/hello-spire down`. It
+removes the containers, volumes and local evidence.
 
 A rendered sample report is committed at [`docs/sample-report.html`](docs/sample-report.html).
 The `out/` directory (minted SVIDs + private keys + evidence) is git-ignored and regenerated
