@@ -43,8 +43,16 @@ Open `out/report.html` directly if the browser does not start. Check
 the local checks for rejection before federation, acceptance after
 federation and the mutual TLS handshake.
 
-When you finish reviewing the results, run `bin/hello-spire down`. It
-removes the containers, volumes and local evidence.
+When you finish reviewing the results, run `bin/hello-spire down` to remove
+the containers, volumes and temporary directories. Then remove the generated
+report, results and PEM files from the repository root.
+
+```bash
+bin/hello-spire down
+rm -f -- out/report.html out/results.env \
+  out/core-root.pem out/pod-root.pem out/core-trust-federated.pem \
+  out/core-key.pem out/pod-key.pem
+```
 
 A rendered sample report is committed at [`docs/sample-report.html`](docs/sample-report.html).
 The `out/` directory (minted SVIDs + private keys + evidence) is git-ignored and regenerated
